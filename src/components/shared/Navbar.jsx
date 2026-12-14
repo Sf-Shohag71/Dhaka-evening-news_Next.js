@@ -29,14 +29,21 @@ const Navbar = () => {
         <span className="loading loading-ring loading-xl"></span>
       ) : currentUser ? (
         <div className="flex justify-between items-center gap-2">
+          <p>{currentUser?.name}</p>
           <Image
+          className="rounded-full"
             src={currentUser?.image || userAvater}
             alt="user-profile"
             width={40}
             height={40}
           />
-          <Link href="/login">
-            <button className="btn bg-red-500 text-white px-5">Logout</button>
+          <Link href="/">
+            <button
+              onClick={async () => await authClient.signOut()}
+              className="btn bg-red-500 text-white px-5"
+            >
+              Logout
+            </button>
           </Link>
         </div>
       ) : (

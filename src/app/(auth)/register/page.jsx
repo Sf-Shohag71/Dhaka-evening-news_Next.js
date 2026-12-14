@@ -2,9 +2,13 @@
 
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const RegisterPage = () => {
+  const [isShowPassword, setIsShowPassword] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -20,8 +24,7 @@ const RegisterPage = () => {
   });
 
   const onSubmit = async (data) => {
-    console.log(data);
-    // Example: await createUser(data);
+    // console.log(data);
     const { name, photoURL, email, password, acceptTerms } = data;
 
     const { data: response, error } = await authClient.signUp.email({
@@ -32,13 +35,13 @@ const RegisterPage = () => {
       acceptTerms: acceptTerms,
       callbackURL: "/",
     });
-    console.log(response, error);
+    // console.log(response, error);
 
     if (error) {
       alert(error.message);
     }
-    if(response){
-        alert("Signup successful")
+    if (response) {
+      alert("Signup successful");
     }
   };
 
@@ -145,14 +148,14 @@ const RegisterPage = () => {
           </div>
 
           {/* Password Input */}
-          <div className="form-control w-full">
+          <div className="form-control w-full relative">
             <label className="label pb-1">
               <span className="label-text font-semibold text-base-content">
                 Password
               </span>
             </label>
             <input
-              type="password"
+              type={isShowPassword ? "text" : "password"}
               placeholder="Enter your password"
               className={`input input-bordered w-full bg-base-200/60 focus:bg-base-100 focus:outline-none focus:border-neutral ${
                 errors.password ? "input-error" : ""
@@ -165,6 +168,12 @@ const RegisterPage = () => {
                 },
               })}
             />
+            <span
+              onClick={() => setIsShowPassword(!isShowPassword)}
+              className="absolute right-2 top-10 cursor-pointer"
+            >
+              {isShowPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
             {errors.password && (
               <span className="label-text-alt text-error mt-1">
                 {errors.password.message}
