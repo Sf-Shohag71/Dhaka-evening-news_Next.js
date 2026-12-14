@@ -1,8 +1,16 @@
+"use client";
+
 import userAvater from "@/assets/user.png";
+import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import Link from "next/link";
 import NavLink from "./NavLink";
 
 const Navbar = () => {
+  const { data: session, isPending } = authClient.useSession();
+  const currentUser = session?.user;
+  // console.log("current user", currentUser, isPending);
+
   return (
     <div className="flex justify-between items-center container mx-auto mt-6 gap-4">
       <div></div>
@@ -17,12 +25,25 @@ const Navbar = () => {
           <NavLink href="/career">Career</NavLink>
         </li>
       </ul>
-      <div className="flex justify-between items-center gap-2">
-        <Image src={userAvater} alt="user-profile" width={30} height={30} />
-        <NavLink href="/login">
+      {isPending ? (
+        <span className="loading loading-ring loading-xl"></span>
+      ) : currentUser ? (
+        <div className="flex justify-between items-center gap-2">
+          <Image
+            src={currentUser?.image || userAvater}
+            alt="user-profile"
+            width={40}
+            height={40}
+          />
+          <Link href="/login">
+            <button className="btn bg-red-500 text-white px-5">Logout</button>
+          </Link>
+        </div>
+      ) : (
+        <Link href="/login">
           <button className="btn bg-red-500 text-white px-5">Login</button>
-        </NavLink>
-      </div>
+        </Link>
+      )}
     </div>
   );
 };

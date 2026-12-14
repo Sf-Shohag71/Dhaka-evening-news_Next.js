@@ -6,6 +6,7 @@ export const getCategory = async () => {
   const data = await res.json();
   return data.data.news_category;
 };
+
 export const getNewsByCategoryId = async (category_id) => {
   "use cache";
   const res = await fetch(
@@ -14,6 +15,7 @@ export const getNewsByCategoryId = async (category_id) => {
   const data = await res.json();
   return data.data;
 };
+
 export const getNewsDetailsById = async (news_id) => {
   "use cache";
   const res = await fetch(

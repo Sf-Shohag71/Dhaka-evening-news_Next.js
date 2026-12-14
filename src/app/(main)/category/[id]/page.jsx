@@ -8,7 +8,7 @@ const CategoryNewsPage = async ({ params }) => {
 
   const categories = await getCategory();
   const newsByCategory = await getNewsByCategoryId(id);
-  console.log("News of the category: ", newsByCategory);
+  // console.log("News of the category: ", newsByCategory);
 
   return (
     <div className="grid grid-cols-12 gap-4 container mx-auto my-15">

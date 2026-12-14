@@ -14,6 +14,8 @@ const NewsCard = ({ news }) => {
     image_url,
     details,
   } = news;
+
+  
   return (
     <div className="card bg-base-100 shadow-sm">
       <div className="card-body">
