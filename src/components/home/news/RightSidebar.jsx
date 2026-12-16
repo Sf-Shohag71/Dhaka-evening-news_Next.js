@@ -45,6 +45,7 @@
 
 import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
+import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import rightBgImg from "../../../assets/bg.png";
@@ -76,17 +77,24 @@ const qZoneItems = [
 ];
 
 const RightSidebar = () => {
-  const handleGoogleSignin = async () => {
-    await authClient.signIn.social({
-      provider: "google",
-    });
+  const [loadingProvider, setLoadingProvider] = useState(null);
+
+  const handleSocialSignin = async (provider) => {
+    if (loadingProvider) return;
+    setLoadingProvider(provider);
+
+    try {
+      await authClient.signIn.social({
+        provider,
+      });
+    } catch {
+      setLoadingProvider(null);
+    }
   };
 
-  const handleGithubSignin = async () => {
-    await authClient.signIn.social({
-      provider: "github",
-    });
-  };
+  const isGoogleLoading = loadingProvider === "google";
+  const isGithubLoading = loadingProvider === "github";
+  const isAnyLoading = Boolean(loadingProvider);
 
   return (
     <aside className="space-y-6">
@@ -96,20 +104,56 @@ const RightSidebar = () => {
         <div className="flex flex-col gap-2">
           <button
             type="button"
-            onClick={handleGoogleSignin}
-            className="btn btn-outline w-full justify-center gap-2 border-base-300 hover:border-red-500 hover:bg-red-500/10"
+            disabled={isAnyLoading}
+            aria-busy={isGoogleLoading}
+            onClick={() => handleSocialSignin("google")}
+            className={`btn btn-outline w-full justify-center gap-2 border-base-300 transition-opacity ${
+              isGoogleLoading
+                ? "opacity-75 border-red-500"
+                : "hover:border-red-500 hover:bg-red-500/10"
+            }`}
           >
-            <FcGoogle className="text-lg" />
-            <span>Login with Google</span>
+            {isGoogleLoading ? (
+              <>
+                <span
+                  className="loading loading-bars loading-xs text-red-500"
+                  aria-hidden="true"
+                />
+                <span>Redirecting to Google...</span>
+              </>
+            ) : (
+              <>
+                <FcGoogle className="text-lg" />
+                <span>Login with Google</span>
+              </>
+            )}
           </button>
 
           <button
             type="button"
-            onClick={handleGithubSignin}
-            className="btn btn-outline w-full justify-center gap-2 border-base-300 hover:border-base-content hover:bg-base-200"
+            disabled={isAnyLoading}
+            aria-busy={isGithubLoading}
+            onClick={() => handleSocialSignin("github")}
+            className={`btn btn-outline w-full justify-center gap-2 border-base-300 transition-opacity ${
+              isGithubLoading
+                ? "opacity-75 border-base-content"
+                : "hover:border-base-content hover:bg-base-200"
+            }`}
           >
-            <FaGithub className="text-lg" />
-            <span>Login with GitHub</span>
+            {isGithubLoading ? (
+              <>
+                <span
+                  className="loading loading-bars loading-xs"
+                  aria-hidden="true"
+                />
+                <span>Redirecting to GitHub...</span>
+              </>
+            ) : (
+              <>
+                <FaGithub className="text-lg" />
+                <span>Login with GitHub</span>
+              </>
+            )}
           </button>
         </div>
       </div>

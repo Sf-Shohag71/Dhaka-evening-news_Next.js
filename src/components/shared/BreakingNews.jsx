@@ -1,3 +1,5 @@
+"use client";
+
 import Marquee from "react-fast-marquee";
 
 const breakingNews = [
@@ -39,10 +41,16 @@ const breakingNews = [
 
 const BreakingNewsPage = () => {
   return (
-    <div className="flex justify-between items-center gap-4 p-4 container mx-auto bg-gray-100">
-      <button className="btn bg-red-600 text-white">Latest</button>
+    <div className="hidden lg:flex justify-between items-center gap-4 p-4 container mx-auto bg-gray-100">
+      <button type="button" className="btn bg-red-600 text-white shrink-0">
+        Latest
+      </button>
       <Marquee pauseOnHover={true} loop={0}>
-        {breakingNews.map((news) => <span className="px-1" key={news.id}>{news.title} | </span>)}
+        {breakingNews.map((news) => (
+          <span className="px-1" key={news.id}>
+            {news.title} |{" "}
+          </span>
+        ))}
       </Marquee>
     </div>
   );
