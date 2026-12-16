@@ -1,41 +1,138 @@
+// "use client";
+
+// import { authClient } from "@/lib/auth-client";
+// import { FaGithub } from "react-icons/fa";
+// import { FcGoogle } from "react-icons/fc";
+
+// const RightSidebar = () => {
+//   const handleGoogleSignin = async () => {
+//     const data = await authClient.signIn.social({
+//       provider: "google",
+//     });
+//   };
+//   const handleGithubSignin = async () => {
+//     const data = await authClient.signIn.social({
+//       provider: "github",
+//     });
+//   };
+
+//   return (
+//     <div>
+//       <h2 className="font-bold text-lg mb-4">Login with</h2>
+//       <div className="flex flex-col gap-2">
+//         <button
+//           onClick={handleGoogleSignin}
+//           className="btn border-b-2 border-b-red-500"
+//         >
+//           <FcGoogle /> Login with Google
+//         </button>
+//       </div>
+//       <div className="flex flex-col gap-2 mt-2">
+//         <button
+//           onClick={handleGithubSignin}
+//           className="btn border-b-2 border-b-gray-600"
+//         >
+//           <FaGithub /> Login with GitHub
+//         </button>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default RightSidebar;
+
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
+import rightBgImg from "../../../assets/bg.png";
+import classImg from "../../../assets/class.png";
+import playgroundImg from "../../../assets/playground.png";
+import swimmingImg from "../../../assets/swimming.png";
+
+const qZoneItems = [
+  {
+    id: "swimming",
+    label: "Swimming",
+    src: swimmingImg,
+  },
+  {
+    id: "class",
+    label: "Class",
+    src: classImg,
+  },
+  {
+    id: "playground",
+    label: "Play Ground",
+    src: playgroundImg,
+  },
+  {
+    id: "rightBgImg",
+    label: "Right background image",
+    src: rightBgImg,
+  },
+];
 
 const RightSidebar = () => {
   const handleGoogleSignin = async () => {
-    const data = await authClient.signIn.social({
+    await authClient.signIn.social({
       provider: "google",
     });
   };
+
   const handleGithubSignin = async () => {
-    const data = await authClient.signIn.social({
+    await authClient.signIn.social({
       provider: "github",
     });
   };
 
   return (
-    <div>
-      <h2 className="font-bold text-lg mb-4">Login with</h2>
-      <div className="flex flex-col gap-2">
-        <button
-          onClick={handleGoogleSignin}
-          className="btn border-b-2 border-b-red-500"
-        >
-          <FcGoogle /> Login with Google
-        </button>
+    <aside className="space-y-6">
+      {/* Login Section */}
+      <div>
+        <h2 className="font-bold text-lg text-base-content mb-3">Login with</h2>
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={handleGoogleSignin}
+            className="btn btn-outline w-full justify-center gap-2 border-base-300 hover:border-red-500 hover:bg-red-500/10"
+          >
+            <FcGoogle className="text-lg" />
+            <span>Login with Google</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleGithubSignin}
+            className="btn btn-outline w-full justify-center gap-2 border-base-300 hover:border-base-content hover:bg-base-200"
+          >
+            <FaGithub className="text-lg" />
+            <span>Login with GitHub</span>
+          </button>
+        </div>
       </div>
-      <div className="flex flex-col gap-2 mt-2">
-        <button
-          onClick={handleGithubSignin}
-          className="btn border-b-2 border-b-gray-600"
-        >
-          <FaGithub /> Login with GitHub
-        </button>
-      </div>
-    </div>
+
+      {/* Q-Zone Section */}
+      <section className="bg-base-200/70 rounded-box p-4 border border-base-200">
+        <h2 className="font-bold text-lg text-base-content mb-4">Q-Zone</h2>
+        <div className="flex flex-col gap-4">
+          {qZoneItems.map((item) => (
+            <div
+              key={item.id}
+              className="flex justify-center transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <Image
+                src={item.src}
+                alt={item.label}
+                className="w-full h-auto object-contain rounded-xl"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+    </aside>
   );
 };
 
