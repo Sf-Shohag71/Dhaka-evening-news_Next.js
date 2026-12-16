@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import NewsCard from "./NewsCard";
 
-const INITIAL_COUNT = 5;
+const INITIAL_COUNT = 10;
 const LOAD_MORE_STEP = 5;
 
 const NewsFeedList = ({ newsList = [] }) => {

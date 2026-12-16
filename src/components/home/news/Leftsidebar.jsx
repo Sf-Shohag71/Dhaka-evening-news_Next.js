@@ -43,11 +43,11 @@ const Leftsidebar = async ({ categories, activeId }) => {
     : [];
 
   return (
-    <aside className="space-y-8">
+    <aside className="space-y-6 lg:sticky lg:top-24 lg:pr-1">
       {/* All Category Section (Desktop Only) */}
       <div className="hidden lg:block">
-        <h2 className="font-bold text-lg text-base-content">All Category</h2>
-        <ul className="flex flex-col pl-2 gap-2 text-md py-4">
+        <h2 className="font-bold text-base text-base-content">All Category</h2>
+        <ul className="flex flex-col gap-1 text-sm py-3">
           {categories?.map((category) => {
             const isActive = activeId === category.category_id;
             return (
@@ -60,7 +60,7 @@ const Leftsidebar = async ({ categories, activeId }) => {
                 }`}
               >
                 <Link
-                  className="block px-3 py-2"
+                  className="block px-2.5 py-1.5 truncate"
                   href={`/category/${category.category_id}`}
                 >
                   {category.category_name}
@@ -72,9 +72,9 @@ const Leftsidebar = async ({ categories, activeId }) => {
       </div>
 
       {/* Sports News Section */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-base-300 pb-2">
-          <h2 className="font-bold text-lg text-base-content">Sports</h2>
+      <section className="space-y-3">
+        <div className="flex items-center justify-between border-b border-base-300 pb-1.5">
+          <h2 className="font-bold text-base text-base-content">Sports</h2>
           <Link
             href={`/category/${sportsCategoryId}`}
             className="text-xs font-medium text-red-500 hover:underline"
@@ -83,7 +83,7 @@ const Leftsidebar = async ({ categories, activeId }) => {
           </Link>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           {featuredSports.map((article) => {
             const rawDate = article?.author?.published_date;
             const parsedDate = rawDate ? new Date(rawDate) : null;
@@ -95,7 +95,7 @@ const Leftsidebar = async ({ categories, activeId }) => {
             return (
               <article
                 key={article._id}
-                className="group flex flex-col gap-2.5 border-b border-base-200 pb-4 last:border-b-0 last:pb-0"
+                className="group flex flex-col gap-2 border-b border-base-200 pb-3 last:border-b-0 last:pb-0"
               >
                 <Link
                   href={`/news/${article._id}`}
@@ -106,22 +106,22 @@ const Leftsidebar = async ({ categories, activeId }) => {
                     alt={article.title}
                     width={300}
                     height={300}
-                    className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-32 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </Link>
 
                 <Link href={`/news/${article._id}`}>
-                  <h3 className="font-semibold text-sm leading-snug text-base-content line-clamp-2 group-hover:text-red-500 transition-colors">
+                  <h3 className="font-semibold text-xs leading-snug text-base-content line-clamp-2 group-hover:text-red-500 transition-colors">
                     {article.title}
                   </h3>
                 </Link>
 
-                <div className="flex items-center justify-between text-xs text-base-content/60">
-                  <span className="font-medium text-base-content/80">
+                <div className="flex items-center justify-between gap-1 text-[11px] text-base-content/60">
+                  <span className="font-medium text-base-content/80 truncate">
                     {sportsCategory?.category_name || "Sports"}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <FaCalendarAlt className="text-[11px]" />
+                  <span className="inline-flex items-center gap-1 shrink-0">
+                    <FaCalendarAlt className="text-[10px]" />
                     <span>{formattedDate}</span>
                   </span>
                 </div>

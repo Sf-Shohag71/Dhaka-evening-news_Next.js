@@ -74,13 +74,13 @@ const CategoryNewsPage = async ({ params }) => {
           )}
         </main>
 
-        {/* Left Sidebar (Desktop only) */}
-        <aside className="hidden lg:block lg:order-1 lg:col-span-3 lg:border-r lg:border-base-200 lg:pr-6">
+        {/* Left Sidebar (Desktop only, stays anchored on left while scrolling) */}
+        <aside className="hidden lg:block lg:sticky lg:top-24 lg:order-1 lg:col-span-3 lg:border-r lg:border-base-200 lg:pr-6">
           <Leftsidebar categories={categories} activeId={id} />
         </aside>
 
-        {/* Right Sidebar (Desktop only) */}
-        <aside className="hidden lg:block lg:order-3 lg:col-span-3">
+        {/* Right Sidebar (Desktop only, stays anchored on right while scrolling) */}
+        <aside className="hidden lg:block lg:sticky lg:top-24 lg:order-3 lg:col-span-3">
           <RightSidebar />
         </aside>
       </div>
