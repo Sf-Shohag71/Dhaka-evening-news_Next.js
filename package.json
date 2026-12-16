@@ -1,5 +1,5 @@
 {
-  "name": "dragon-nes-next",
+  "name": "Dhaka-evening-news-nextjs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -26,6 +26,5 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3"
-  },
-  "packageManager": "pnpm@12.21.0"
+  }
 }

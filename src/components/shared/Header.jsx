@@ -1,4 +1,5 @@
 "use client";
+
 import logo from "@/assets/logo.png";
 import { format } from "date-fns";
 import Image from "next/image";
