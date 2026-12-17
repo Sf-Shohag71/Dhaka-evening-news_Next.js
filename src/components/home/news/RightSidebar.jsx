@@ -78,16 +78,40 @@ const qZoneItems = [
 
 const RightSidebar = () => {
   const [loadingProvider, setLoadingProvider] = useState(null);
+  const [authError, setAuthError] = useState("");
 
   const handleSocialSignin = async (provider) => {
     if (loadingProvider) return;
     setLoadingProvider(provider);
+    setAuthError("");
 
     try {
-      await authClient.signIn.social({
+      const res = await authClient.signIn.social({
         provider,
+        callbackURL: "/",
       });
-    } catch {
+
+      if (res?.error) {
+        console.error(`${provider} sign-in error:`, res.error);
+        const text =
+          typeof res.error === "string"
+            ? res.error
+            : res.error?.message ||
+              res.error?.statusText ||
+              `Failed to start ${provider} sign-in.`;
+        setAuthError(text);
+        setLoadingProvider(null);
+        return;
+      }
+
+      if (res?.data?.url && typeof window !== "undefined") {
+        window.location.href = res.data.url;
+      }
+    } catch (err) {
+      console.error(`${provider} sign-in failed:`, err);
+      setAuthError(
+        err?.message || `Unexpected error during ${provider} sign-in.`
+      );
       setLoadingProvider(null);
     }
   };
@@ -97,7 +121,7 @@ const RightSidebar = () => {
   const isAnyLoading = Boolean(loadingProvider);
 
   return (
-    <aside className="space-y-6">
+    <aside className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:slim-scrollbar lg:pr-1">
       {/* Login Section */}
       <div>
         <h2 className="font-bold text-lg text-base-content mb-3">Login with</h2>
@@ -156,6 +180,12 @@ const RightSidebar = () => {
             )}
           </button>
         </div>
+
+        {authError && (
+          <p role="alert" className="mt-2 text-xs text-error font-medium">
+            {authError}
+          </p>
+        )}
       </div>
 
       {/* Q-Zone Section */}

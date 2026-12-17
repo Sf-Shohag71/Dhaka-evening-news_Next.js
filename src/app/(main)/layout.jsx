@@ -9,7 +9,7 @@ const MainLayout = async ({ children }) => {
 
   return (
     <>
-      <Suspense fallback="Please wait...">
+      <Suspense>
         <Header />
         <BreakingNewsPage />
         <Navbar categories={categories} />
