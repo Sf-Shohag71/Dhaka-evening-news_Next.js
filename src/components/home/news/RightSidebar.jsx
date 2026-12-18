@@ -121,7 +121,7 @@ const RightSidebar = () => {
   const isAnyLoading = Boolean(loadingProvider);
 
   return (
-    <aside className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:slim-scrollbar lg:pr-1">
+    <aside className="space-y-6 lg:sticky lg:top-24 lg:pr-1">
       {/* Login Section */}
       <div>
         <h2 className="font-bold text-lg text-base-content mb-3">Login with</h2>
