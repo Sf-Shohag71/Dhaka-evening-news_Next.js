@@ -29,7 +29,9 @@ A modern, responsive digital news portal built with **Next.js**, **React**, **Ta
 
 **Dhaka Evening News** reimagines a classic evening news portal into a responsive, fast-loading web application. While inspired by news portal task specifications and starter resources, the project introduces a distinct brand identity (**Dhaka Evening News**), a custom logo (`@/assets/logo.png`) and tagline (_"Journalism Without Fear or Favour"_), refined responsive layouts, sticky desktop sidebars with custom scrollbars, authentication flows powered by Better Auth, an animated About/Developer page, and an interactive Career page.
 
-> **Portfolio Note:** Add your Figma design link and task checklist directly below or in a dedicated **Design & Tasks** table so reviewers inspecting your portfolio can easily cross-reference your UI design and feature milestones.
+> **Project Task:**
+
+    - GitHub Link: https://github.com/ProgrammingHero1/dragon-news-resources
 
 ---
 
